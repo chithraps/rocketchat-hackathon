@@ -1,14 +1,20 @@
 import React, { useEffect, useRef } from 'react';
 import Message from './Message';
+import { pinMessage } from '../services/rocketchat';
+import { useAuth } from '../contexts/AuthContext';
 import './MessageList.css';
 
 const MessageList = ({ messages, currentUserId }) => {
   const messagesEndRef = useRef(null);
+  const { authToken, userId } = useAuth();
+
+  
+
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
-
+  
   useEffect(() => {
     scrollToBottom();
   }, [messages]);

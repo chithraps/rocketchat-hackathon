@@ -34,6 +34,90 @@
 .message-list::-webkit-scrollbar-thumb:hover {
   background: #a8a8a8;
 }
+.message-container {
+  position: relative;
+  display: flex;
+  margin-bottom: 8px;
+}
+
+.message-bubble {
+  position: relative;
+  padding: 10px 14px;
+  border-radius: 10px;
+  max-width: 70%;
+  background-color: #f4f4f4;
+  transition: background 0.2s;
+}
+
+.message-container.own .message-bubble {
+  background-color: #e0f7fa;
+  margin-left: auto;
+}
+
+.message-container.other .message-bubble {
+  background-color: #f9f9f9;
+  margin-right: auto;
+}
+
+/* 🔹 Three dots button — hidden by default */
+.three-dots {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: #232121;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+/* 🔹 Show three dots only on hover */
+.message-bubble:hover .three-dots {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* 🔹 The options modal */
+.message-modal {
+  position: absolute;
+  top: 25px;
+  right: -160px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  width: 130px;
+}
+
+.message-modal button {
+  border: none;
+  background: none;
+  padding: 10px;
+  text-align: left;
+  cursor: pointer;
+  font-size: 14px;
+  color: #333;
+}
+
+.message-modal button:hover {
+  background-color: #f0f0f0;
+}
+
+/* Adjust modal for sender (right side messages) */
+.own-modal {
+  right: 105%;
+}
+
+/* Adjust modal for receiver (left side messages) */
+.other-modal {
+  left: 105%;
+}
 
 /* Responsive design */
 @media (max-width: 768px) {

@@ -31,7 +31,7 @@ services:
     expose:
       - ${MONGODB_PORT_NUMBER:-27017}
     ports:
-      - "${MONGODB_BIND_IP:-127.0.0.1}:${MONGODB_PORT_NUMBER:-27017}:${MONGODB_PORT_NUMBER:-27017}"
+      - "27018:27017"
 
 
   rocketchat:

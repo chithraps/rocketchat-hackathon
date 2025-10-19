@@ -1,76 +1,73 @@
-import React from 'react';
-import './Message.css';
+import React, { useState, useRef, useEffect } from "react";
+import "./Message.css";
+import { useAuth } from "../contexts/AuthContext";
+import { pinMessage } from "../services/rocketchat";
+import { toast } from "react-toastify"
 
 const Message = ({ message, isOwn }) => {
+  const { authToken, userId } = useAuth();
+  const [showMenu, setShowMenu] = useState(false);
+  const messageRef = useRef(null);
+
+  const handlePin = async () => {
+    const result = await pinMessage(message._id, authToken, userId);
+    if (result.success) {
+      toast.success("📌 Message pinned successfully!");
+    } else {
+      toast.error("Failed to pin message: " + result.error);
+    }
+    setShowMenu(false);
+  };
+
+  const handleStar = () => {
+    toast.info("⭐ Star message clicked (API can be added later)");
+    setShowMenu(false);
+  };
+
   const formatTime = (timestamp) => {
     const date = new Date(timestamp);
-    return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    return date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
   };
 
-  const formatDate = (timestamp) => {
-    const date = new Date(timestamp);
-    const today = new Date();
-    const yesterday = new Date(today);
-    yesterday.setDate(yesterday.getDate() - 1);
-
-    if (date.toDateString() === today.toDateString()) {
-      return 'Today';
-    } else if (date.toDateString() === yesterday.toDateString()) {
-      return 'Yesterday';
-    } else {
-      return date.toLocaleDateString();
-    }
-  };
-
-  const getMessageDate = (timestamp) => {
-    const date = new Date(timestamp);
-    return date.toDateString();
-  };
-
-  const shouldShowDate = (currentMessage, previousMessage) => {
-    if (!previousMessage) return true;
-    
-    const currentDate = getMessageDate(currentMessage.ts);
-    const previousDate = getMessageDate(previousMessage.ts);
-    
-    return currentDate !== previousDate;
-  };
+  // Close menu if clicked outside
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (messageRef.current && !messageRef.current.contains(e.target)) {
+        setShowMenu(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   return (
-    <div className={`message-container ${isOwn ? 'own' : 'other'}`}>
+    <div
+      ref={messageRef}
+      className={`message-container ${isOwn ? "own" : "other"}`}
+    >
       <div className="message-bubble">
         <div className="message-header">
           <span className="sender-name">
-            {message.u?.name || message.u?.username || 'Unknown User'}
+            {message.u?.name || message.u?.username || "Unknown User"}
           </span>
-          <span className="message-time">
-            {formatTime(message.ts)}
-          </span>
+          <span className="message-time">{formatTime(message.ts)}</span>
         </div>
-        
-        <div className="message-content">
-          {message.msg}
-        </div>
-        
-        {message.attachments && message.attachments.length > 0 && (
-          <div className="message-attachments">
-            {message.attachments.map((attachment, index) => (
-              <div key={index} className="attachment">
-                {attachment.image_url && (
-                  <img 
-                    src={attachment.image_url} 
-                    alt="Attachment" 
-                    className="attachment-image"
-                  />
-                )}
-                {attachment.title && (
-                  <div className="attachment-title">{attachment.title}</div>
-                )}
-                {attachment.description && (
-                  <div className="attachment-description">{attachment.description}</div>
-                )}
-              </div>
-            ))}
+
+        <div className="message-content">{message.msg}</div>
+
+        {/* Three dots button */}
+        <button
+          className="three-dots"
+          onClick={() => setShowMenu((prev) => !prev)}
+        >
+          ⋮
+        </button>
+
+        {/* Modal beside message */}
+        {showMenu && (
+          <div className={`message-modal ${isOwn ? "own-modal" : "other-modal"}`}>
+            <button onClick={handlePin}>📌 Pin </button>
+            <button onClick={handleStar}>⭐ Star </button>
           </div>
         )}
       </div>
@@ -79,4 +76,3 @@ const Message = ({ message, isOwn }) => {
 };
 
 export default Message;
-

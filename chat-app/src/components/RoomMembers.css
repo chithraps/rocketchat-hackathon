@@ -1,0 +1,164 @@
+/* Room Members Styles */
+.room-members {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  margin: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.members-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.members-header h4 {
+  margin: 0;
+  color: #333;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.member-count {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.members-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.member-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.member-item:hover {
+  background: #f8f9fa;
+}
+
+.member-item.current-user {
+  background: rgba(102, 126, 234, 0.1);
+}
+
+.member-avatar-container {
+  position: relative;
+}
+
+.member-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.member-status-badge {
+  width: 12px;
+  height: 12px;
+  border: 2px solid white;
+}
+
+.member-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.member-name {
+  font-weight: 500;
+  color: #333;
+  font-size: 14px;
+  margin-bottom: 2px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.you-label {
+  font-size: 12px;
+  color: #667eea;
+  font-weight: 600;
+}
+
+.member-status {
+  font-size: 12px;
+}
+
+.no-members {
+  text-align: center;
+  color: #666;
+  padding: 20px;
+}
+
+.no-members p {
+  margin: 0;
+  font-style: italic;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .room-members {
+    margin: 8px;
+    padding: 12px;
+    max-height: 300px;
+  }
+  
+  .member-item {
+    padding: 6px;
+  }
+  
+  .member-avatar {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+  }
+  
+  .member-name {
+    font-size: 13px;
+  }
+  
+  .member-status {
+    font-size: 11px;
+  }
+}
+
+/* Scrollbar Styling */
+.room-members::-webkit-scrollbar {
+  width: 4px;
+}
+
+.room-members::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 2px;
+}
+
+.room-members::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 2px;
+}
+
+.room-members::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}

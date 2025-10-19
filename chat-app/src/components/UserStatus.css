@@ -1,0 +1,218 @@
+/* User Status Styles */
+.user-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.user-status.small {
+  font-size: 10px;
+}
+
+.user-status.medium {
+  font-size: 14px;
+}
+
+.user-status.large {
+  font-size: 16px;
+}
+
+.status-icon {
+  font-size: 10px;
+  line-height: 1;
+}
+
+.status-label {
+  color: #666;
+  font-weight: 500;
+}
+
+/* Status Badge for Avatars */
+.status-badge {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid white;
+  z-index: 1;
+  transition: all 0.2s ease;
+}
+
+.status-badge:hover {
+  transform: scale(1.2);
+}
+
+/* Status Selector */
+.status-selector {
+  position: relative;
+  display: inline-block;
+}
+
+.status-selector-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 12px;
+}
+
+.current-status-icon {
+  font-size: 12px;
+}
+
+.current-status-label {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.status-selector-trigger:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.dropdown-arrow {
+  font-size: 8px;
+  transition: transform 0.2s ease;
+}
+
+.status-selector-trigger[aria-expanded="true"] .dropdown-arrow {
+  transform: rotate(180deg);
+}
+
+.status-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 8px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  border: 1px solid #e9ecef;
+  min-width: 160px;
+  z-index: 1000;
+  overflow: hidden;
+  animation: dropdownSlideIn 0.2s ease-out;
+}
+
+@keyframes dropdownSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.status-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 16px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  text-align: left;
+}
+
+.status-option:hover {
+  background: #f8f9fa;
+}
+
+.status-option.active {
+  background: rgba(102, 126, 234, 0.1);
+  color: #667eea;
+}
+
+.status-option-icon {
+  font-size: 14px;
+  width: 16px;
+  text-align: center;
+}
+
+.status-option-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+.status-option.active .status-option-label {
+  color: #667eea;
+}
+
+/* Status Colors */
+.status-online {
+  color: #28a745;
+}
+
+.status-away {
+  color: #ffc107;
+}
+
+.status-busy {
+  color: #dc3545;
+}
+
+.status-offline {
+  color: #6c757d;
+}
+
+.status-unknown {
+  color: #6c757d;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .status-dropdown {
+    right: -20px;
+    min-width: 140px;
+  }
+  
+  .status-option {
+    padding: 10px 12px;
+  }
+  
+  .status-option-icon {
+    font-size: 12px;
+  }
+  
+  .status-option-label {
+    font-size: 12px;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .status-dropdown {
+    background: #2d3748;
+    border-color: #4a5568;
+  }
+  
+  .status-option:hover {
+    background: #4a5568;
+  }
+  
+  .status-option.active {
+    background: rgba(102, 126, 234, 0.2);
+  }
+  
+  .status-option-label {
+    color: #e2e8f0;
+  }
+  
+  .status-option.active .status-option-label {
+    color: #667eea;
+  }
+}

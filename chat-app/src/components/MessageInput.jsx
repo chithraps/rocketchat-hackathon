@@ -21,7 +21,7 @@ const MessageInput = ({ roomId, onNewMessage }) => {
       const result = await sendMessage(roomId, message.trim(), authToken, userId);
       
       if (result.success) {
-        // Add the message to the local state immediately for better UX
+       
         onNewMessage(result.message);
         setMessage('');
       } else {
